@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danish Hairstyle | Premium Hair & Grooming Salon</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B5922B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-gold-500 selection:text-zinc-950 overflow-x-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Floating Direct WhatsApp Button -->
+    <a href="https://wa.me/919695281763?text=Hello%20Danish%20Hairstyle%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 left-5 z-40 flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-3 rounded-2xl shadow-xl shadow-emerald-500/25 transition-all hover:scale-105 active:scale-95">
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span class="hidden sm:inline text-sm">WhatsApp Us</span>
+    </a>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-zinc-950 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-scissors text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-white block leading-none">DANISH</span>
+                        <span class="text-[10px] sm:text-xs tracking-[0.25em] text-gold-400 font-semibold uppercase">Hairstyle Studio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                    <a href="#home" class="hover:text-gold-400 transition-colors">Home</a>
+                    <a href="#services" class="hover:text-gold-400 transition-colors">Services</a>
+                    <a href="#gallery" class="hover:text-gold-400 transition-colors">Lookbook</a>
+                    <a href="#about" class="hover:text-gold-400 transition-colors">About</a>
+                    <a href="#reviews" class="hover:text-gold-400 transition-colors">Reviews</a>
+                </nav>
+
+                <!-- CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#booking" class="hidden sm:inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-zinc-950 font-semibold text-sm px-5 py-2.5 rounded-xl transition-all shadow-lg shadow-gold-500/20 active:scale-95">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>Book Now</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-gold-400 transition-colors">
+                        <i class="fa-solid fa-bars text-lg" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900/95 backdrop-blur-lg border-b border-zinc-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-zinc-800 hover:text-gold-400 font-medium">Home</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-zinc-800 hover:text-gold-400 font-medium">Services & Prices</a>
+            <a href="#gallery" class="mobile-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-zinc-800 hover:text-gold-400 font-medium">Lookbook Gallery</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-zinc-800 hover:text-gold-400 font-medium">About Us</a>
+            <a href="#reviews" class="mobile-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-zinc-800 hover:text-gold-400 font-medium">Client Reviews</a>
+            <a href="#booking" class="mobile-link block text-center mt-3 bg-gold-500 text-zinc-950 font-semibold px-4 py-3 rounded-xl">Book Appointment</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-96 bg-gold-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 border border-zinc-800 text-gold-400 text-xs sm:text-sm font-medium mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Open Today: 10:00 AM – 9:00 PM
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                        Crafted Cuts & <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-amber-200 to-gold-500">Timeless Style</span>
+                    </h1>
+                    <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Welcome to <strong class="text-white">Danish Hairstyle</strong> — where precision grooming meets modern luxury. From sharp skin fades and classic tapers to beard sculpting and rejuvenating hair spas, we bring out your sharpest look.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#booking" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 text-zinc-950 font-bold px-8 py-4 rounded-2xl transition-all shadow-xl shadow-gold-500/20 active:scale-95">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            Book Your Seat
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-semibold px-8 py-4 rounded-2xl transition-all">
+                            <i class="fa-solid fa-list-ul text-gold-400"></i>
+                            View Price List
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-zinc-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-white">5K+</p>
+                            <p class="text-xs text-zinc-400 mt-1">Happy Clients</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-gold-400">4.9★</p>
+                            <p class="text-xs text-zinc-400 mt-1">Client Rating</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-white">8+</p>
+                            <p class="text-xs text-zinc-400 mt-1">Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Feature Card / Image -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
+                        <img
+                            src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80"
+                            alt="Danish Hairstyle Luxury Salon Interior"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x950/18181b/D4AF37?text=Danish+Hairstyle+Studio';"
+                            class="w-full h-[420px] sm:h-[500px] object-cover hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 bg-zinc-950/80 backdrop-blur-md border border-zinc-800 p-4 rounded-2xl flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-gold-400 font-semibold uppercase tracking-wider">Best Value</p>
+                                <p class="text-white font-semibold text-sm sm:text-base mt-0.5">Hair Cut for Men + Beard Cutting</p>
+                            </div>
+                            <span class="bg-gold-500 text-zinc-950 font-bold text-sm px-3.5 py-2 rounded-xl whitespace-nowrap">₹110</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Price List Section -->
+    <section id="services" class="py-20 bg-zinc-900/40 border-y border-zinc-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.2em]">Our Menu</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Services & Pricing</h2>
+                <p class="text-zinc-400 text-sm sm:text-base">Transparent pricing with premium grooming products. Tap any service to book instantly.</p>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="service-tabs">
+                <button data-category="all" class="service-tab active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-gold-500 text-zinc-950">All Services</button>
+                <button data-category="haircut" class="service-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-gold-500/50">Haircuts</button>
+                <button data-category="beard" class="service-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-gold-500/50">Beard & Shave</button>
+                <button data-category="color" class="service-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-gold-500/50">Color & Spa</button>
+                <button data-category="combo" class="service-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-gold-500/50">Combos</button>
+            </div>
+
+            <!-- Services Grid -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Lookbook / Gallery Section -->
+    <section id="gallery" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.2em]">Style Inspiration</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Danish Lookbook</h2>
+                </div>
+                <p class="text-zinc-400 text-sm max-w-md">Trending fades, textured crops, and sharp beard lineups crafted daily at our studio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="group relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 aspect-[4/5]">
+                    <img
+                        src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80"
+                        alt="Mid Skin Fade"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x750/18181b/D4AF37?text=Mid+Skin+Fade';"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent flex flex-col justify-end p-5">
+                        <span class="text-xs text-gold-400 font-semibold uppercase">Trending</span>
+                        <h3 class="text-white font-bold text-lg">Razor Skin Fade</h3>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 aspect-[4/5]">
+                    <img
+                        src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80"
+                        alt="Precision Beard Sculpting"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x750/18181b/D4AF37?text=Beard+Sculpting';"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent flex flex-col justify-end p-5">
+                        <span class="text-xs text-gold-400 font-semibold uppercase">Grooming</span>
+                        <h3 class="text-white font-bold text-lg">Sharp Beard Lineup</h3>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 aspect-[4/5]">
+                    <img
+                        src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80"
+                        alt="Textured Quiff Styling"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x750/18181b/D4AF37?text=Textured+Quiff';"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent flex flex-col justify-end p-5">
+                        <span class="text-xs text-gold-400 font-semibold uppercase">Classic</span>
+                        <h3 class="text-white font-bold text-lg">Modern Textured Quiff</h3>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 aspect-[4/5]">
+                    <img
+                        src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80"
+                        alt="Executive Taper Cut"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x750/18181b/D4AF37?text=Executive+Taper';"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent flex flex-col justify-end p-5">
+                        <span class="text-xs text-gold-400 font-semibold uppercase">Signature</span>
+                        <h3 class="text-white font-bold text-lg">Executive Taper</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Why Choose Us Section -->
+    <section id="about" class="py-20 bg-zinc-900/40 border-y border-zinc-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.2em]">Why Danish Hairstyle</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-6">More Than Just A Haircut — It’s An Experience</h2>
+                    <p class="text-zinc-400 leading-relaxed mb-8">
+                        Founded by Master Stylist Danish, our studio blends traditional barbering craft with contemporary hairstyling. We take time to understand your face shape, hair texture, and personal vibe before making the first snip.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-spray-can-sparkles"></i>
+                            </div>
+                            <h3 class="font-semibold text-white mb-1">100% Sanitized Tools</h3>
+                            <p class="text-xs text-zinc-400 leading-relaxed">Fresh blades and UV-sterilized equipment for every single client.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <h3 class="font-semibold text-white mb-1">Premium Products</h3>
+                            <p class="text-xs text-zinc-400 leading-relaxed">We use top-tier waxes, oils, and spa creams tailored to your hair type.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-zinc-90
